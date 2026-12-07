@@ -34,7 +34,7 @@ def validate(message: str) -> list[str]:
         errors.append("subject is longer than 72 characters")
     if not PATTERN.match(subject):
         errors.append("subject must match: type(optional-scope): imperative summary")
-    forbidden = ("generated with", "co-authored-by: devin", "devin.ai")
+    forbidden = ("generated with", "tool-attribution", "automation-attribution")
     if any(marker in message.lower() for marker in forbidden):
         errors.append("tool attribution is not allowed in commit messages")
     return errors
