@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(cryptography_education_lab VERSION 0.1.0 LANGUAGES CXX)
+project(cryptography_lab VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(cryptography_education
+add_library(cryptography_lab
     methods/common/bytes/bytes.cpp
     methods/classical/caesar_cipher/caesar_cipher.cpp
     methods/classical/vigenere_cipher/vigenere_cipher.cpp
@@ -22,17 +22,17 @@ add_library(cryptography_education
     methods/post_ai/crypto_agility/crypto_agility.cpp
 )
 
-target_include_directories(cryptography_education PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(cryptography_lab PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 if(MSVC)
-    target_compile_options(cryptography_education PRIVATE /W4 /permissive- /EHsc)
+    target_compile_options(cryptography_lab PRIVATE /W4 /permissive- /EHsc)
 else()
-    target_compile_options(cryptography_education PRIVATE -Wall -Wextra -Wpedantic)
+    target_compile_options(cryptography_lab PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
 function(add_crypto_example target source)
     add_executable(${target} ${source})
-    target_link_libraries(${target} PRIVATE cryptography_education)
+    target_link_libraries(${target} PRIVATE cryptography_lab)
 endfunction()
 
 add_crypto_example(classical_demo examples/classical_demo.cpp)
@@ -44,6 +44,6 @@ add_crypto_example(post_ai_demo examples/post_ai_demo.cpp)
 enable_testing()
 
 add_executable(cryptography_tests tests/cryptography_tests.cpp)
-target_link_libraries(cryptography_tests PRIVATE cryptography_education)
+target_link_libraries(cryptography_tests PRIVATE cryptography_lab)
 
 add_test(NAME cryptography_tests COMMAND cryptography_tests)

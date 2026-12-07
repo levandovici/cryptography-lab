@@ -1,4 +1,4 @@
-# Cryptography Education Lab
+# Cryptography Lab
 
 A C++20 study repository for learning how cryptography evolved from classical
 ciphers to modern public-key systems and post-quantum designs.
