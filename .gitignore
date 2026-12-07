@@ -32,3 +32,9 @@ coverage/
 # Python cache files
 __pycache__/
 *.py[cod]
+
+# Python packaging environments
+.venv/
+venv/
+dist/
+*.egg-info/

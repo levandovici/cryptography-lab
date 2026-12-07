@@ -1,5 +1,18 @@
 # Course map
 
+## Language tracks
+
+The course is bilingual:
+
+- the **C++20 track** lives in `methods/`, `examples/`, and `tests/`; and
+- the **Python track** lives in `python/cryptography_lab`, `python/examples`,
+  and `python/tests`.
+
+Students should first understand a concept in either language, then compare the
+two implementations. C++ makes memory layout, integer width, and systems-level
+costs more visible. Python makes mathematical control flow shorter and easier
+to experiment with. Neither implementation is production-hardened.
+
 ## Module 1: why cryptography is difficult
 
 - confidentiality, integrity, authenticity, and non-repudiation;
@@ -94,3 +107,17 @@ Questions:
 1. Can AI-generated cryptographic code be trusted without review?
 2. Why does algorithm negotiation create downgrade risks?
 3. Why is migration often harder than implementing the algorithm?
+
+## Module 8: bilingual implementation comparison
+
+Choose one method, such as AES-128 or the toy lattice KEM, and compare the C++
+and Python implementations.
+
+Questions:
+
+1. Which language makes integer size and overflow behavior more visible?
+2. Which language makes the mathematical structure easier to read?
+3. Why can the same algorithm be correct in one implementation and leaked
+   through side channels in another?
+4. Why are matching test vectors essential when maintaining implementations in
+   multiple languages?

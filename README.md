@@ -1,7 +1,8 @@
 # Cryptography Lab
 
-A C++20 study repository for learning how cryptography evolved from classical
-ciphers to modern public-key systems and post-quantum designs.
+A bilingual C++20 and Python study repository for learning how cryptography
+evolved from classical ciphers to modern public-key systems and post-quantum
+designs.
 
 > **Important:** this project is licensed for educational study only. The code
 > is intentionally readable rather than production-hardened. Do not use it to
@@ -30,45 +31,54 @@ repository it means designing systems that remain maintainable when AI-assisted
 code analysis, protocol analysis, and cryptanalytic automation improve. It does
 not mean inventing unreviewed algorithms that claim to be resistant to AI.
 
+Every major method is implemented twice: once in readable C++20 and once in
+pure Python. The parallel implementations let students compare systems-level
+and high-level expressions of the same mathematical ideas. The Python package
+does not call the C++ code; hiding the algorithms behind bindings would reduce
+the educational value.
+
 ## Implemented study topics
 
-| Family | Method folder | What students learn |
-|---|---|---|
-| Classical | `methods/classical/caesar_cipher` | Substitution, small key spaces, brute force |
-| Classical | `methods/classical/vigenere_cipher` | Polyalphabetic substitution and key reuse |
-| Symmetric | `methods/symmetric/aes128` | Substitution-permutation networks and block ciphers |
-| Symmetric | `methods/symmetric/xor_stream_cipher` | Why keystream reuse is catastrophic |
-| Hashing | `methods/hashing/sha256` | Compression functions, padding, avalanche effect |
-| Hashing | `methods/hashing/hmac` | Message authentication using a secret key |
-| Public key | `methods/public_key/diffie_hellman` | Shared secrets over a public channel |
-| Public key | `methods/public_key/rsa` | Trapdoor one-way functions and textbook RSA limitations |
-| Post-quantum | `methods/post_quantum/toy_module_lwe_kem` | Lattice key encapsulation ideas inspired by ML-KEM |
-| Post-quantum | `methods/post_quantum/lamport_signatures` | Hash-based one-time signatures |
-| Post-AI | `methods/post_ai/hybrid_key_exchange` | Combining classical and post-quantum secrets |
-| Post-AI | `methods/post_ai/crypto_agility` | Algorithm inventory, negotiation, and migration |
+| Family | C++ method folder | Python module | What students learn |
+|---|---|---|---|
+| Classical | `methods/classical/caesar_cipher` | `cryptography_lab.classical.caesar_cipher` | Substitution, small key spaces, brute force |
+| Classical | `methods/classical/vigenere_cipher` | `cryptography_lab.classical.vigenere_cipher` | Polyalphabetic substitution and key reuse |
+| Symmetric | `methods/symmetric/aes128` | `cryptography_lab.symmetric.aes128` | Substitution-permutation networks and block ciphers |
+| Symmetric | `methods/symmetric/xor_stream_cipher` | `cryptography_lab.symmetric.xor_stream_cipher` | Why keystream reuse is catastrophic |
+| Hashing | `methods/hashing/sha256` | `cryptography_lab.hashing.sha256` | Compression functions, padding, avalanche effect |
+| Hashing | `methods/hashing/hmac` | `cryptography_lab.hashing.hmac` | Message authentication using a secret key |
+| Public key | `methods/public_key/diffie_hellman` | `cryptography_lab.public_key.diffie_hellman` | Shared secrets over a public channel |
+| Public key | `methods/public_key/rsa` | `cryptography_lab.public_key.rsa` | Trapdoor one-way functions and textbook RSA limitations |
+| Post-quantum | `methods/post_quantum/toy_module_lwe_kem` | `cryptography_lab.post_quantum.toy_module_lwe_kem` | Lattice key encapsulation ideas inspired by ML-KEM |
+| Post-quantum | `methods/post_quantum/lamport_signatures` | `cryptography_lab.post_quantum.lamport_signatures` | Hash-based one-time signatures |
+| Post-AI | `methods/post_ai/hybrid_key_exchange` | `cryptography_lab.post_ai.hybrid_key_exchange` | Combining classical and post-quantum secrets |
+| Post-AI | `methods/post_ai/crypto_agility` | `cryptography_lab.post_ai.crypto_agility` | Algorithm inventory, negotiation, and migration |
 
 ## Repository layout
 
 ```text
-methods/          One folder per cryptographic method or design concept
-examples/         Small programs that demonstrate the methods
-tests/            Test vectors and behavioral checks
+methods/          C++ method folders, one per cryptographic method or concept
+examples/         C++ programs that demonstrate the methods
+tests/            C++ test vectors and behavioral checks
+python/           Pure-Python package, examples, tests, and packaging metadata
 docs/             Course notes, threat models, and migration guidance
 scripts/          Repository maintenance utilities
 ```
 
 ## Build requirements
 
-- CMake 3.20 or newer
-- A C++20 compiler:
+- CMake 3.20 or newer;
+- a C++20 compiler:
   - Microsoft Visual C++ 2022 or newer on Windows;
   - GCC 12 or newer; or
-  - Clang 15 or newer.
+  - Clang 15 or newer; and
+- Python 3.10 or newer for the Python implementation.
 
 There are no third-party runtime dependencies. The implementations use the C++
-standard library so students can inspect every important step.
+standard library and Python standard library so students can inspect every
+important step.
 
-## Build and run
+## Build and run the C++ implementation
 
 ```bash
 cmake -S . -B build
@@ -76,7 +86,7 @@ cmake --build build
 ctest --test-dir build --output-on-failure
 ```
 
-Run an example:
+Run a C++ example:
 
 ```bash
 ./build/post_quantum_demo
@@ -85,20 +95,44 @@ Run an example:
 On Windows with Visual Studio generators, executable files are commonly under a
 configuration directory such as `build/Debug/post_quantum_demo.exe`.
 
+## Run the Python implementation
+
+Without installing the package:
+
+```bash
+PYTHONPATH=python python -m unittest discover -s python/tests -v
+PYTHONPATH=python python python/examples/post_quantum_demo.py
+```
+
+On Windows PowerShell, set `PYTHONPATH` first:
+
+```powershell
+$env:PYTHONPATH = "python"
+python -m unittest discover -s python/tests -v
+python python/examples/post_quantum_demo.py
+```
+
+Alternatively install the package in editable form:
+
+```bash
+python -m pip install -e python
+```
+
 ## Suggested classroom path
 
 1. Read `docs/00_course_map.md`.
-2. Run `classical_demo` and break a Caesar cipher.
-3. Run `symmetric_demo` and inspect the AES test vector.
+2. Run the C++ or Python `classical_demo` and break a Caesar cipher.
+3. Run `symmetric_demo` and inspect the AES test vector in both languages.
 4. Run `public_key_demo` and compare the problems RSA and Diffie-Hellman solve.
 5. Run `post_quantum_demo` and study why lattice noise helps security.
 6. Run `post_ai_demo` and discuss migration, hybrid key exchange, and agility.
-7. Read `docs/30_security_boundaries.md` before copying any code.
+7. Compare the C++ and Python implementations of one method line by line.
+8. Read `docs/30_security_boundaries.md` before copying any code.
 
 ## Security boundary
 
-The implementations are **not constant-time**, do not use hardened memory
-handling, and often rely on simplified parameters. In particular:
+Both language implementations are **not constant-time**, do not use hardened
+memory handling, and often rely on simplified parameters. In particular:
 
 - `toy_module_lwe_kem` is inspired by lattice KEMs but is not ML-KEM;
 - textbook RSA is shown without secure padding;

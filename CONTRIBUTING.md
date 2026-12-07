@@ -22,6 +22,8 @@ A new cryptographic method should include:
 - a method folder under the correct family in `methods/`;
 - a short `README.md` explaining the idea, the mathematics, and the limitations;
 - a readable C++ implementation with explanatory comments;
+- a matching pure-Python implementation in `python/cryptography_lab` when the
+  method belongs to both language tracks;
 - at least one test vector or behavioral test; and
 - an example or a clear connection to an existing example.
 

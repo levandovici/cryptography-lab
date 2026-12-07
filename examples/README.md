@@ -1,7 +1,7 @@
 # Examples
 
-Each example is a small program that prints the values students normally hide
-behind library interfaces. Printed secrets are acceptable here only because the
+Each example is a small C++ program that prints the values students normally
+hide behind library interfaces. Python counterparts live in `python/examples`. Printed secrets are acceptable here only because the
 parameters and seeds are classroom material.
 
 ## Programs

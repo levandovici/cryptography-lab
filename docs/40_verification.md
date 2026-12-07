@@ -8,6 +8,7 @@ Before committing implementation changes, run:
 cmake -S . -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
+PYTHONPATH=python python -m unittest discover -s python/tests -v
 ```
 
 On Windows with a multi-configuration Visual Studio generator, use:
@@ -16,12 +17,14 @@ On Windows with a multi-configuration Visual Studio generator, use:
 cmake -S . -B build
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
+$env:PYTHONPATH = "python"
+python -m unittest discover -s python/tests -v
 ```
 
 ## What the tests prove
 
-The tests prove that selected implementations match public vectors or expected
-classroom behavior:
+The tests prove that selected C++ and Python implementations match public
+vectors or expected classroom behavior:
 
 - AES-128 matches the FIPS-197 encryption example;
 - SHA-256 matches standard empty-string and `abc` vectors;
@@ -41,7 +44,7 @@ authentication, interoperability, or resistance to a real cryptographic adversar
 
 ## Manual example verification
 
-Run each example and compare the printed relationships with the lesson text:
+Run each C++ example and compare the printed relationships with the lesson text:
 
 ```bash
 ./build/classical_demo
@@ -51,8 +54,19 @@ Run each example and compare the printed relationships with the lesson text:
 ./build/post_ai_demo
 ```
 
-On Windows, examples may be under `build/Debug` or `build/Release` and use the
-`.exe` extension.
+Run the Python examples:
+
+```bash
+PYTHONPATH=python python python/examples/classical_demo.py
+PYTHONPATH=python python python/examples/symmetric_demo.py
+PYTHONPATH=python python python/examples/public_key_demo.py
+PYTHONPATH=python python python/examples/post_quantum_demo.py
+PYTHONPATH=python python python/examples/post_ai_demo.py
+```
+
+On Windows, C++ examples may be under `build/Debug` or `build/Release` and use
+the `.exe` extension. In PowerShell, set `$env:PYTHONPATH = "python"` before
+running Python examples.
 
 ## Commit-message verification
 
