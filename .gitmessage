@@ -1,0 +1,12 @@
+# <type>(<optional scope>): <short imperative summary>
+#
+# Types: feat, fix, docs, test, refactor, build, ci, chore, style, perf
+#
+# Rules:
+# - Use the imperative mood: "add", not "added" or "adds".
+# - Keep the subject line at or below 72 characters.
+# - Do not end the subject line with a period.
+# - Separate the subject from the body with one blank line.
+# - Explain why the change is needed in the body when it is not obvious.
+# - Reference issues as "Refs: #123" or close them as "Closes: #123".
+# - Do not include generated-by or tool-attribution trailers.
